@@ -32,13 +32,13 @@
       "last_event": {
         "name": "Last event",
         "state": {
-          "localLock": "Locked from app",
-          "localUnlock": "Unlocked from app",
-          "remoteLock": "Locked remotely",
-          "remoteUnlock": "Unlocked remotely",
-          "manualLock": "Locked by hand",
-          "manualUnlock": "Unlocked by hand",
-          "pressAndGo": "Press and Go",
+          "local_lock": "Locked from app",
+          "local_unlock": "Unlocked from app",
+          "remote_lock": "Locked remotely",
+          "remote_unlock": "Unlocked remotely",
+          "manual_lock": "Locked by hand",
+          "manual_unlock": "Unlocked by hand",
+          "press_and_go": "Press and Go",
           "unknown": "Unknown"
         }
       },

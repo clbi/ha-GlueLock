@@ -32,13 +32,13 @@
       "last_event": {
         "name": "Senaste händelse",
         "state": {
-          "localLock": "Låst via appen",
-          "localUnlock": "Upplåst via appen",
-          "remoteLock": "Låst på distans",
-          "remoteUnlock": "Upplåst på distans",
-          "manualLock": "Låst för hand",
-          "manualUnlock": "Upplåst för hand",
-          "pressAndGo": "Press and Go",
+          "local_lock": "Låst via appen",
+          "local_unlock": "Upplåst via appen",
+          "remote_lock": "Låst på distans",
+          "remote_unlock": "Upplåst på distans",
+          "manual_lock": "Låst för hand",
+          "manual_unlock": "Upplåst för hand",
+          "press_and_go": "Press and Go",
           "unknown": "Okänd"
         }
       },

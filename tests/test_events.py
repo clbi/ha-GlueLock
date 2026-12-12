@@ -20,9 +20,9 @@ async def test_event_sensors(hass, config_entry, mock_events):
     await _setup(hass, config_entry)
 
     last = hass.states.get("sensor.hemma_last_event")
-    assert last.state == "localUnlock"
+    assert last.state == "local_unlock"
     assert last.attributes["user"] == "Claes"
-    assert hass.states.get("sensor.garaget_last_event").state == "pressAndGo"
+    assert hass.states.get("sensor.garaget_last_event").state == "press_and_go"
 
     assert hass.states.get("sensor.hemma_last_user").state == "Claes"
     assert hass.states.get("sensor.garaget_last_user").state == "unknown"
@@ -45,7 +45,7 @@ async def test_new_events_fire_on_bus(hass, config_entry, mock_events, aioclient
     # Only the new event fires; the ones from the first poll do not.
     assert len(fired) == 1
     assert fired[0].data["user"] == "Tobias"
-    assert fired[0].data["type"] == "localUnlock"
+    assert fired[0].data["type"] == "local_unlock"
     assert fired[0].data["lock_id"] == LOCK_ID
     assert hass.states.get("sensor.hemma_last_user").state == "Tobias"
 
@@ -55,4 +55,4 @@ async def test_events_failure_keeps_locks(hass, config_entry, mock_locks):
     await _setup(hass, config_entry)
     assert hass.states.get("lock.hemma") is not None
     # Falls back to the lock's own last event.
-    assert hass.states.get("sensor.hemma_last_event").state == "localUnlock"
+    assert hass.states.get("sensor.hemma_last_event").state == "local_unlock"

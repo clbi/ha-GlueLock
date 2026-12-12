@@ -11,7 +11,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import GlueApi, GlueAuthError, GlueError
-from .const import DOMAIN, EVENT_GLUE, SCAN_INTERVAL
+from .const import DOMAIN, EVENT_GLUE, SCAN_INTERVAL, event_type_key
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -79,7 +79,7 @@ class GlueCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
                     {
                         "lock_id": lock_id,
                         "lock_name": device.get("name"),
-                        "type": device.get("type"),
+                        "type": event_type_key(device.get("type")),
                         "user": agent.get("name"),
                         "event_time": event.get("eventTime"),
                         "event_id": event["id"],

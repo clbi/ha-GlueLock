@@ -13,7 +13,7 @@ from homeassistant.const import PERCENTAGE, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import EVENT_TYPES
+from .const import EVENT_TYPES, event_type_key
 from .coordinator import GlueConfigEntry, GlueCoordinator
 from .entity import GlueEntity
 
@@ -84,9 +84,7 @@ class GlueLastEventSensor(GlueEntity, SensorEntity):
             value = event["device"].get("type")
         else:
             value = (self.lock.get("lastLockEvent") or {}).get("eventType")
-        if value is None:
-            return None
-        return value if value in EVENT_TYPES else "unknown"
+        return event_type_key(value)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
@@ -119,6 +117,6 @@ class GlueLastUserSensor(GlueEntity, SensorEntity):
         if not event:
             return {}
         return {
-            "type": event["device"].get("type"),
+            "type": event_type_key(event["device"].get("type")),
             "event_time": event.get("eventTime"),
         }

@@ -22,7 +22,7 @@ triggers:
   - trigger: event
     event_type: gluelock_event
     event_data:
-      type: localUnlock
+      type: local_unlock
 actions:
   - action: notify.notify
     data:
