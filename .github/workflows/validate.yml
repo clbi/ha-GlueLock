@@ -22,7 +22,7 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands license topics  # license and topics are set up in step 4
+          ignore: brands topics  # add repo topics in GitHub settings to drop "topics"
 
   tests:
     runs-on: ubuntu-latest
