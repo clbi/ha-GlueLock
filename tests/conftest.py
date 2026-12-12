@@ -50,3 +50,20 @@ def config_entry() -> MockConfigEntry:
 def mock_locks(aioclient_mock):
     aioclient_mock.get(f"{API_URL}/v1/locks", json=LOCKS)
     return aioclient_mock
+
+
+EVENTS = [
+    {"id": "e3", "eventTime": "2026-12-12T10:13:29.64Z", "eventType": "device",
+     "device": {"id": LOCK_ID, "name": "Hemma", "type": "localUnlock",
+                "agent": {"name": "Claes", "isCurrentUser": True}}},
+    {"id": "e2", "eventTime": "2026-12-12T08:10:26Z", "eventType": "device",
+     "device": {"id": "lock-2", "name": "Garaget", "type": "pressAndGo"}},
+    {"id": "e1", "eventTime": "2026-12-11T22:55:06Z", "eventType": "device",
+     "device": {"id": LOCK_ID, "name": "Hemma", "type": "manualLock"}},
+]
+
+
+@pytest.fixture
+def mock_events(mock_locks):
+    mock_locks.get(f"{API_URL}/v1/events", json=EVENTS)
+    return mock_locks

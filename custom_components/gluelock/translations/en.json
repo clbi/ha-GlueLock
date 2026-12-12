@@ -26,5 +26,25 @@
       "already_configured": "This Glue account is already set up.",
       "reauth_successful": "Signed in again."
     }
+  },
+  "entity": {
+    "sensor": {
+      "last_event": {
+        "name": "Last event",
+        "state": {
+          "localLock": "Locked from app",
+          "localUnlock": "Unlocked from app",
+          "remoteLock": "Locked remotely",
+          "remoteUnlock": "Unlocked remotely",
+          "manualLock": "Locked by hand",
+          "manualUnlock": "Unlocked by hand",
+          "pressAndGo": "Press and Go",
+          "unknown": "Unknown"
+        }
+      },
+      "last_user": {
+        "name": "Last user"
+      }
+    }
   }
 }

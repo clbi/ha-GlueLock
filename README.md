@@ -9,8 +9,28 @@ Work in progress.
 - A lock entity per Glue lock: lock, unlock and current state
 - Battery level sensor
 - Connectivity sensor (whether the lock is reachable through the Glue cloud)
+- **Last event** sensor (unlocked from app, locked by hand, Press and Go, ...) with the
+  user's name when the event came from the app
+- **Last user** sensor: the last person who locked or unlocked from the app
+- A `gluelock_event` event on the Home Assistant bus for every new lock event, with
+  `lock_id`, `lock_name`, `type`, `user`, `event_time` and `event_id`
 
-The state comes from the lock's last event and is polled every 60 seconds.
+### Automation example
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: gluelock_event
+    event_data:
+      type: localUnlock
+actions:
+  - action: notify.notify
+    data:
+      message: "{{ trigger.event.data.user }} unlocked {{ trigger.event.data.lock_name }}"
+```
+
+The state comes from the lock's last event. Locks and events are polled every 60 seconds,
+so an event can show up to a minute late.
 
 ## Installation (HACS)
 

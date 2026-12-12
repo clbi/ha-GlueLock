@@ -13,3 +13,16 @@ SCAN_INTERVAL = timedelta(seconds=60)
 # Events that leave the lock locked / unlocked.
 LOCKED_EVENTS = {"localLock", "remoteLock", "manualLock", "pressAndGo"}
 UNLOCKED_EVENTS = {"localUnlock", "remoteUnlock", "manualUnlock"}
+
+EVENT_GLUE = f"{DOMAIN}_event"
+
+EVENT_TYPES = [
+    "localLock",
+    "localUnlock",
+    "remoteLock",
+    "remoteUnlock",
+    "manualLock",
+    "manualUnlock",
+    "pressAndGo",
+    "unknown",
+]
