@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Logga in på Glue",
+        "description": "Lösenordet används bara en gång för att skapa en API-nyckel. Home Assistant sparar nyckeln, inte lösenordet.",
+        "data": {
+          "username": "E-post",
+          "password": "Lösenord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Logga in på Glue igen",
+        "description": "API-nyckeln för {username} fungerar inte längre. Ange ditt lösenord för att skapa en ny.",
+        "data": {
+          "password": "Lösenord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Fel e-post eller lösenord.",
+      "cannot_connect": "Kunde inte nå Glues servrar.",
+      "unknown": "Oväntat fel."
+    },
+    "abort": {
+      "already_configured": "Det här Glue-kontot är redan inlagt.",
+      "reauth_successful": "Inloggad igen."
+    }
+  }
+}
