@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Glue",
+        "description": "Your password is only used once to create an API key. Home Assistant stores the key, not the password.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Glue again",
+        "description": "The API key for {username} no longer works. Enter your password to create a new one.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong email or password.",
+      "cannot_connect": "Could not reach the Glue servers.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Glue account is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  }
+}
