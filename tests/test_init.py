@@ -21,7 +21,7 @@ async def _setup(hass, entry):
     await hass.async_block_till_done()
 
 
-async def test_entities(hass, config_entry, mock_locks):
+async def test_entities(hass, config_entry, mock_events):
     await _setup(hass, config_entry)
     assert config_entry.state is ConfigEntryState.LOADED
 
@@ -31,7 +31,7 @@ async def test_entities(hass, config_entry, mock_locks):
     assert hass.states.get("binary_sensor.hemma_connectivity").state == "on"
     assert hass.states.get("binary_sensor.garaget_connectivity").state == "off"
     # Header carries the API key.
-    assert mock_locks.mock_calls[0][3]["Authorization"] == "Api-Key test-key"
+    assert mock_events.mock_calls[0][3]["Authorization"] == "Api-Key test-key"
 
 
 async def test_auth_error_starts_reauth(hass, config_entry, aioclient_mock):
@@ -44,13 +44,13 @@ async def test_auth_error_starts_reauth(hass, config_entry, aioclient_mock):
     assert any(f["context"]["source"] == "reauth" for f in flows)
 
 
-async def test_lock_operation(hass, config_entry, mock_locks):
+async def test_lock_operation(hass, config_entry, mock_events):
     await _setup(hass, config_entry)
-    mock_locks.post(
+    mock_events.post(
         f"{API_URL}/v1/locks/{LOCK_ID}/operations",
         json={"id": "op-1", "status": "pending"},
     )
-    mock_locks.get(
+    mock_events.get(
         f"{API_URL}/v1/locks/{LOCK_ID}/operations/op-1",
         json={"id": "op-1", "status": "completed"},
     )
@@ -58,13 +58,13 @@ async def test_lock_operation(hass, config_entry, mock_locks):
         await hass.services.async_call(
             "lock", "lock", {ATTR_ENTITY_ID: "lock.hemma"}, blocking=True
         )
-    posts = [c for c in mock_locks.mock_calls if c[0] == "POST"]
+    posts = [c for c in mock_events.mock_calls if c[0] == "POST"]
     assert posts[0][2] == {"type": "lock"}
 
 
-async def test_lock_operation_failure(hass, config_entry, mock_locks):
+async def test_lock_operation_failure(hass, config_entry, mock_events):
     await _setup(hass, config_entry)
-    mock_locks.post(
+    mock_events.post(
         f"{API_URL}/v1/locks/{LOCK_ID}/operations",
         json={"id": "op-2", "status": "failed", "reason": "lock offline"},
     )
@@ -74,7 +74,7 @@ async def test_lock_operation_failure(hass, config_entry, mock_locks):
         )
 
 
-async def test_unload(hass, config_entry, mock_locks):
+async def test_unload(hass, config_entry, mock_events):
     await _setup(hass, config_entry)
     assert await hass.config_entries.async_unload(config_entry.entry_id)
     assert config_entry.state is ConfigEntryState.NOT_LOADED

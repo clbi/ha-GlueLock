@@ -26,5 +26,25 @@
       "already_configured": "Det här Glue-kontot är redan inlagt.",
       "reauth_successful": "Inloggad igen."
     }
+  },
+  "entity": {
+    "sensor": {
+      "last_event": {
+        "name": "Senaste händelse",
+        "state": {
+          "local_lock": "Låst via appen",
+          "local_unlock": "Upplåst via appen",
+          "remote_lock": "Låst på distans",
+          "remote_unlock": "Upplåst på distans",
+          "manual_lock": "Låst för hand",
+          "manual_unlock": "Upplåst för hand",
+          "press_and_go": "Press and Go",
+          "unknown": "Okänd"
+        }
+      },
+      "last_user": {
+        "name": "Senaste användare"
+      }
+    }
   }
 }
