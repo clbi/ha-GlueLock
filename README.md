@@ -2,7 +2,7 @@
 
 Home Assistant custom integration (HACS) for Glue Home smart locks.
 
-Work in progress.
+Unofficial integration, not affiliated with Glue. MIT licensed.
 
 ## Features
 
