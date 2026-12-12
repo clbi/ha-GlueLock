@@ -22,7 +22,7 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands license  # license is chosen in step 4
+          ignore: brands license topics  # license and topics are set up in step 4
 
   tests:
     runs-on: ubuntu-latest
